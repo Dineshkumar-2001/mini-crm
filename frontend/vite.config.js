@@ -9,6 +9,10 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: true,
   },
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+  },
   preview: {
     port: 4173,
     host: true,
