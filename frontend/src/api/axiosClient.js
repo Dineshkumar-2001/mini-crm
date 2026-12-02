@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 const rawBaseUrl =
-  import.meta.env.VITE_API_URL || 'https://mini-crm-backend-atz2.onrender.com';
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://mini-crm-backend-atz2.onrender.com';
 
 const normalizedBaseUrl = rawBaseUrl.replace(/\/+$/, '').replace(/\/api$/, '');
 
