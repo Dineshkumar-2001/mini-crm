@@ -1,14 +1,18 @@
 import axios from 'axios';
 
+const rawBaseUrl =
+  import.meta.env.VITE_API_URL || 'https://mini-crm-backend-atz2.onrender.com';
+
+const normalizedBaseUrl = rawBaseUrl.replace(/\/+$/, '').replace(/\/api$/, '');
+
 const axiosClient = axios.create({
-  baseURL: `${
-    import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
-  }/api`,
+  baseURL: `${normalizedBaseUrl}/api`,
+  withCredentials: true,
 });
 
 axiosClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('crm_access_token');
+    const token = localStorage.getItem('token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -19,16 +23,7 @@ axiosClient.interceptors.request.use(
 
 axiosClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      localStorage.removeItem('crm_access_token');
-      localStorage.removeItem('crm_user');
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
-      }
-    }
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 export default axiosClient;
